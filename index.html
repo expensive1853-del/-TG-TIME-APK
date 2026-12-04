@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#2457d6">
+<title>TG TIME</title>
+<style>
+:root{--blue:#2457d6;--blue2:#173fae;--ink:#172544;--muted:#71809b;--bg:#f5f7fc;--line:#e7ecf5;--white:#fff;--green:#16834a;--red:#c8323e;--amber:#a96a08;--shadow:0 7px 24px rgba(27,57,112,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:620px;margin:auto;min-height:100vh;padding:15px 15px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin:3px 1px 17px}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:45px;height:45px;border-radius:15px;background:linear-gradient(145deg,#4e7df0,#1745bb);display:grid;place-items:center;color:#fff;font-weight:950;letter-spacing:-1px;box-shadow:0 7px 16px #2457d633}.brand h1{font-size:21px;letter-spacing:-.7px;margin:0}.sub{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1.5px;margin-top:3px}.iconbtn{height:42px;width:42px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--blue);font-size:19px}
+.hero{background:linear-gradient(125deg,#2e65e5,#173fae);border-radius:24px;color:#fff;padding:21px;position:relative;overflow:hidden;box-shadow:0 12px 26px #2457d626}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff25;border-radius:50%;right:-65px;top:-70px;box-shadow:0 0 0 22px #ffffff0c,0 0 0 45px #ffffff08}.eyebrow{font-size:10px;font-weight:850;letter-spacing:1.5px;opacity:.82}.hero h2{font-size:25px;letter-spacing:-.8px;margin:8px 0 4px}.hero p{font-size:12px;color:#e0eaff;margin:0}.hero-bottom{display:flex;align-items:end;justify-content:space-between;position:relative;z-index:1;margin-top:20px}.bigtime{font-size:31px;font-weight:900;letter-spacing:-1px}.date{font-size:11px;color:#dbe7ff;margin-top:2px}.daypill{font-size:10px;font-weight:850;letter-spacing:.6px;padding:8px 11px;border:1px solid #ffffff44;background:#ffffff1c;border-radius:30px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow)}.stat strong{display:block;font-size:24px;letter-spacing:-.7px}.stat span{font-size:11px;color:var(--muted)}.progress-wrap{height:7px;border-radius:20px;background:#eaf0ff;margin-top:10px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,#70a0ff,var(--blue));border-radius:20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:21px 2px 10px}.section-head h3{font-size:15px;margin:0;letter-spacing:-.3px}.muted{font-size:10px;color:var(--muted)}
+.next{display:flex;align-items:center;gap:12px}.next-icon{width:44px;height:44px;border-radius:15px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-size:20px}.next-info{flex:1;min-width:0}.next-info b{font-size:14px}.next-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.status{font-size:9px;font-weight:900;letter-spacing:.4px;padding:7px 9px;border-radius:30px;background:#eaf1ff;color:var(--blue);white-space:nowrap}.status.done{background:#e8f7ee;color:var(--green)}.status.missed{background:#ffebec;color:var(--red)}.status.active{background:#eaf1ff;color:var(--blue)}
+.schedule{display:flex;flex-direction:column;gap:8px}.item{display:flex;align-items:center;gap:11px;padding:12px 11px;border:1px solid var(--line);border-radius:16px;background:#fff;min-height:67px}.item.done{background:#f0fbf4;border-color:#bfe8ce}.item.missed{background:#fff0f0;border-color:#f2c4c7}.item.active{border-color:#9db9ff;background:#f5f8ff}.item input{width:21px;height:21px;accent-color:var(--green);flex-shrink:0}.item input:disabled{opacity:.45}.itemmain{flex:1;min-width:0}.itemmain b{font-size:13px;display:block}.itemmain small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.time{font-size:14px;color:var(--blue);font-weight:900;white-space:nowrap;letter-spacing:-.25px}.item.missed .time{color:var(--red)}.item.done .time{color:var(--green)}.item .status{display:block;margin-top:5px;width:max-content}.itemmain{align-self:center}
+.note{font-size:11px;line-height:1.5;color:var(--muted);margin:0}.btn{border:0;border-radius:13px;background:var(--blue);color:#fff;padding:12px 15px;font-size:12px;font-weight:850;box-shadow:0 5px 13px #2457d626}.btn:active{transform:scale(.98)}.btn.secondary{background:#eef3ff;color:var(--blue);box-shadow:none;border:1px solid #dce6ff}.btn.danger{background:#fff0f0;color:var(--red);box-shadow:none;border:1px solid #f3d0d2}.btn.full{width:100%;margin-top:12px}.btn.smallbtn{padding:8px 11px;font-size:10px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 14px}.tab{flex:1;padding:12px 4px;border:0;background:transparent;color:#8290a8;font-size:11px;font-weight:900;letter-spacing:.6px;border-bottom:3px solid transparent}.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.page{display:none}.page.active{display:block}
+.bottomnav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));}.navinner{width:min(620px,100%);display:flex;gap:7px}.navbtn{flex:1;border:0;background:transparent;color:#7c89a0;border-radius:13px;padding:8px 5px;font-size:10px;font-weight:900;letter-spacing:.4px}.navbtn span{display:block;font-size:19px;margin-bottom:3px}.navbtn.active{background:#edf3ff;color:var(--blue)}
+.calendar-card{padding:14px}.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.cal-head strong{font-size:16px}.cal-arrow{border:1px solid var(--line);background:#fff;color:var(--blue);width:34px;height:34px;border-radius:11px;font-size:18px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.weekdays div{font-size:10px;color:var(--muted);font-weight:850;padding:6px 0}.weekdays .sun{color:var(--red)}.day{border:0;background:transparent;border-radius:12px;min-height:48px;padding:5px 1px 3px;color:var(--ink);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px}.day.empty{pointer-events:none}.day.today{background:#eaf1ff;color:var(--blue);font-weight:950;outline:1px solid #b8ccff}.day.selected{background:var(--blue);color:#fff;font-weight:900}.day.sunday:not(.selected){color:var(--red)}.day.holiday:not(.selected){background:#fff0f0}.day .dots{display:flex;gap:3px;min-height:5px}.dot{width:5px;height:5px;border-radius:50%;display:block}.dot.holiday{background:#df4852}.dot.event{background:#2457d6}.dot.reminder{background:#e4a12b}.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.eventrow{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}.eventrow:last-child{border-bottom:0}.eventdate{width:42px;flex-shrink:0;text-align:center;background:#eef3ff;border-radius:12px;padding:7px 2px;color:var(--blue)}.eventdate b{display:block;font-size:17px}.eventdate small{font-size:9px;font-weight:850}.eventbody{flex:1;min-width:0}.eventbody b{font-size:12px}.eventbody p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.45}.eventactions{display:flex;gap:5px}.empty{font-size:11px;color:var(--muted);text-align:center;padding:18px 5px}
+.formgrid{display:grid;gap:11px}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcff;color:var(--ink);outline:none;font-size:13px}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#91adfa}.checkrow{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:5px 0}.checkrow input{width:19px;height:19px;accent-color:var(--blue)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px;gap:12px}.setting-row:last-child{border:0}.toggle{width:43px;height:24px;appearance:none;background:#cbd5e1;border-radius:30px;position:relative;flex-shrink:0}.toggle:checked{background:var(--blue)}.toggle:before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:white;top:3px;left:3px;transition:.18s;box-shadow:0 1px 3px #0002}.toggle:checked:before{left:22px}
+.routine-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.routine-edit .field input{padding:9px;font-size:12px}
+.toast{position:fixed;z-index:40;left:50%;bottom:88px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#172544;color:#fff;border-radius:12px;padding:11px 15px;font-size:11px;max-width:90%;text-align:center;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modalback{position:fixed;inset:0;background:#0d1b36a8;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:12px}.modalback.show{display:flex}.modal{width:min(600px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:23px;padding:18px;box-shadow:0 20px 60px #0003}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modalhead h3{font-size:17px;margin:0}.close{border:0;background:#f0f3f9;border-radius:10px;width:33px;height:33px;color:#52617a;font-size:18px}
+.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#f8fbff,#e8efff 72%,#dce7ff);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .55s ease,visibility .55s ease}.intro.hide{opacity:0;visibility:hidden}.bookstage{width:220px;height:160px;position:relative;perspective:900px;display:flex;align-items:center;justify-content:center}.book{width:190px;height:126px;position:relative;transform-style:preserve-3d;filter:drop-shadow(0 15px 17px #244a9b30)}.bookbase{position:absolute;inset:0;background:linear-gradient(90deg,#173fae 0 49%,#dbe6ff 49.5% 50.5%,#2457d6 51%);border-radius:8px 12px 12px 8px;box-shadow:inset 0 -7px 0 #15378f}.pageleft,.pageright{position:absolute;top:3px;width:49%;height:116px;background:linear-gradient(145deg,#fff,#eaf0ff);border:1px solid #d6e1fa;transform-origin:right center;border-radius:5px 1px 1px 5px}.pageleft{left:2px;transform:rotateY(0deg);animation:openLeft 1.05s .35s ease forwards}.pageright{right:2px;transform-origin:left center;border-radius:1px 5px 5px 1px;animation:openRight 1.05s .35s ease forwards}.pageleft:after,.pageright:after{content:"";position:absolute;left:14px;right:14px;top:26px;height:2px;background:#b8cafa;box-shadow:0 13px 0 #d0dcf7,0 26px 0 #d0dcf7,0 39px 0 #d0dcf7}.booklogo{position:absolute;z-index:3;top:28px;left:50%;transform:translate(-50%,18px) scale(.55);opacity:0;width:80px;height:80px;border-radius:25px;background:linear-gradient(145deg,#4e7df0,#173fae);display:grid;place-items:center;color:white;font-size:28px;font-weight:950;letter-spacing:-2px;box-shadow:0 12px 28px #2457d655;animation:logoRise .75s 1.28s cubic-bezier(.2,.8,.2,1) forwards}.introtitle{font-size:25px;font-weight:950;letter-spacing:1.4px;color:#173fae;margin-top:15px;opacity:0;animation:fadeUp .55s 1.7s forwards}.introsub{font-size:10px;letter-spacing:2px;font-weight:800;color:#7385aa;margin-top:6px;opacity:0;animation:fadeUp .55s 1.9s forwards}
+@keyframes openLeft{to{transform:rotateY(-42deg)}}@keyframes openRight{to{transform:rotateY(42deg)}}@keyframes logoRise{to{opacity:1;transform:translate(-50%,-13px) scale(1)}}@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+footer{text-align:center;color:#a0abc0;font-size:9px;margin:22px 0 0}
+@media(max-width:380px){.app{padding-left:11px;padding-right:11px}.time{font-size:12px}.item{gap:8px;padding:10px 8px}.day{min-height:43px}.hero h2{font-size:23px}}
+
+/* TG TIME visual upgrade: larger, clearer, high-contrast mobile typography */
+.app{padding-top:18px;padding-bottom:112px}
+.brandmark{width:50px;height:50px;font-size:18px}.brand h1{font-size:25px}.sub{font-size:11px;letter-spacing:1.35px}
+.hero{padding:24px}.eyebrow{font-size:12px}.hero h2{font-size:29px}.hero p{font-size:14px;line-height:1.45}.bigtime{font-size:35px}.date{font-size:13px}.daypill{font-size:11px}
+.stat,.card{padding:17px}.stat strong{font-size:27px}.stat span{font-size:13px}.section-head h3{font-size:17px}.muted{font-size:12px}
+.next-icon{width:49px;height:49px;font-size:23px}.next-info b{font-size:16px}.next-info small{font-size:13px}.status{font-size:10px}
+.item{min-height:94px;padding:13px 12px;gap:11px;border-radius:19px;box-shadow:0 5px 16px rgba(27,57,112,.055);transition:transform .18s ease,box-shadow .18s ease}.item:active{transform:scale(.992)}.item input{width:23px;height:23px;flex-shrink:0}.itemmain{flex:1;min-width:0}.itemmain b{font-size:16px;font-weight:900;line-height:1.25}.itemmain small{font-size:12px;line-height:1.4}.time{font-size:19px;line-height:1.2;color:#173fae;font-weight:950;white-space:nowrap;letter-spacing:-.45px;padding:11px 10px;border-radius:14px;background:linear-gradient(145deg,#edf3ff,#dfe9ff);border:1px solid #cbdcff;box-shadow:inset 0 1px 0 #fff;min-width:118px;text-align:center}.item.active{border:1.5px solid #6f98f4;box-shadow:0 8px 22px rgba(36,87,214,.13);background:linear-gradient(110deg,#f5f8ff,#fff)}.item.active .time{background:linear-gradient(145deg,#2457d6,#173fae);color:#fff;border-color:#2457d6;box-shadow:0 5px 13px #2457d633}.item.done .time{background:#e1f6e9;color:#13733f;border-color:#b8e4c8}.item.missed .time{background:#ffeaeb;color:#b72e3a;border-color:#f2c2c6}
+.note{font-size:13px;line-height:1.55}.btn{font-size:14px;padding:14px 16px}.btn.smallbtn{font-size:12px}.navbtn{font-size:12px;padding:9px 5px}.navbtn span{font-size:21px}
+.day{font-size:14px;min-height:51px}.weekdays div{font-size:11px}.eventbody b{font-size:14px}.eventbody p{font-size:12px}.eventdate{width:48px}.eventdate b{font-size:19px}.eventdate small{font-size:10px}.field label{font-size:13px}.field input,.field textarea,.field select{font-size:15px;padding:13px}.setting-row{font-size:14px}
+.performance-card{margin-bottom:6px}.perf-head{display:flex;justify-content:space-between;align-items:center;font-size:15px}.perf-chip{font-size:12px;font-weight:850;color:var(--blue);background:#edf3ff;padding:7px 10px;border-radius:30px}.week-bars{height:130px;display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end;margin-top:18px}.week-col{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}.week-track{height:88px;width:100%;max-width:27px;border-radius:9px;background:#edf1fa;display:flex;align-items:end;overflow:hidden}.week-fill{width:100%;min-height:0;border-radius:9px;background:linear-gradient(180deg,#78a1ff,#2457d6)}.week-col.today .week-fill{background:linear-gradient(180deg,#35c98b,#16834a)}.week-col b{font-size:10px;color:var(--ink)}.week-col small{font-size:10px;color:var(--muted)}
+.perf-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid var(--line);margin-top:15px;padding-top:13px;text-align:center}.perf-summary strong{display:block;font-size:20px;color:var(--blue)}.perf-summary small{font-size:11px;color:var(--muted)}.month-switch{display:flex;align-items:center;gap:8px}.month-switch span{font-size:13px;font-weight:850;color:var(--ink);min-width:94px;text-align:center}.month-switch .cal-arrow{width:30px;height:30px}.month-summary{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px 9px;align-items:center}.month-summary strong{font-size:21px;color:var(--blue)}.month-summary span{font-size:11px;color:var(--muted)}.month-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:18px 0 12px;align-items:end}.month-day{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}.month-day-track{height:65px;width:100%;max-width:22px;background:#edf1fa;border-radius:6px;display:flex;align-items:end;overflow:hidden}.month-day-fill{width:100%;background:linear-gradient(180deg,#78a1ff,#2457d6);border-radius:6px;min-height:0}.month-day.today .month-day-fill{background:#16834a}.month-day small{font-size:9px;color:var(--muted)}.month-day em{font-style:normal;font-size:9px;color:var(--ink)}
+@media(max-width:380px){.hero h2{font-size:26px}.itemmain b{font-size:14px}.time{font-size:13px}.month-summary{grid-template-columns:auto 1fr}.month-bars{gap:3px}}
+
+
+/* Final TG TIME refinement */
+.page{animation:pageIn .24s ease both}.navbtn{transition:background .2s ease,color .2s ease,transform .2s ease}.navbtn.active{box-shadow:inset 0 0 0 1px #dce7ff}.navbtn:active{transform:scale(.96)}
+.schedule .item{animation:cardIn .28s ease both}.schedule .item:nth-child(2){animation-delay:.025s}.schedule .item:nth-child(3){animation-delay:.05s}
+@keyframes pageIn{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes cardIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.book{transform:rotateX(3deg);filter:drop-shadow(0 19px 22px #244a9b38)}.bookbase{box-shadow:inset 0 -8px 0 #15378f,0 4px 0 #102e7c}.pageleft,.pageright{box-shadow:0 3px 7px #173fae1c}.introtitle{letter-spacing:2px;text-shadow:0 3px 12px #2457d61c}
+.performance-empty .empty{padding:24px 10px;line-height:1.65;font-size:13px}#page-performance .section-head{margin-top:18px}#page-performance .performance-card{margin-bottom:10px}#page-performance .week-bars{height:145px}
+@media(max-width:380px){.item{padding:10px 8px;gap:7px;min-height:88px}.time{font-size:16px;min-width:104px;padding:10px 7px}.itemmain b{font-size:14px}.navbtn{font-size:9px;letter-spacing:0;padding-left:2px;padding-right:2px}.navbtn span{font-size:20px}.navinner{gap:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-label="TG TIME intro animation">
+ <div class="bookstage"><div class="book"><div class="bookbase"></div><div class="pageleft"></div><div class="pageright"></div><div class="booklogo">TG</div></div></div>
+ <div class="introtitle">TG TIME</div><div class="introsub">YOUR STUDY ROUTINE</div>
+</div>
+
+<div class="app">
+<header><div class="brand"><div class="brandmark">TG</div><div><h1>TG TIME</h1><div class="sub">CLASS 12 · MP BOARD · PCB</div></div></div></header>
+
+<main>
+<section class="page active" id="page-home">
+ <section class="hero"><div class="eyebrow">CLASS 12 · MP BOARD · PCB</div><h2>Stay on track.</h2><p>Small daily steps. Strong exam preparation.</p><div class="hero-bottom"><div><div class="bigtime" id="clock">--:--</div><div class="date" id="today">Loading date</div></div><div class="daypill" id="dayPill">DAILY PLAN</div></div></section>
+ <div class="stats"><div class="stat"><strong id="progressText">0%</strong><span>Today's completion</span><div class="progress-wrap"><div class="progress" id="progressBar"></div></div></div><div class="stat"><strong id="doneText">0 / 5</strong><span>Study sessions done</span><div class="muted" style="margin-top:9px">Biology · Physics · Chemistry · English · Hindi</div></div></div>
+ <div class="section-head"><h3>NEXT UP</h3><span class="muted" id="nextLabel">Today's schedule</span></div><div class="card"><div class="next"><div class="next-icon" id="nextIcon">📘</div><div class="next-info"><b id="nextTitle">Biology</b><small id="nextTime">6:30–7:30 AM</small></div><span class="status" id="nextStatus">UPCOMING</span></div></div>
+ <div class="section-head"><h3>DAILY TIMETABLE</h3><span class="muted">Fixed-time tracking</span></div><div class="schedule" id="schedule"></div>
+ <div class="section-head"><h3>YOUR CALENDAR</h3><button class="btn secondary smallbtn" id="calendarShortcut">Open calendar →</button></div>
+ <footer>TG TIME · Focus on today, one session at a time.</footer>
+</section>
+
+<section class="page" id="page-calendar">
+ <div class="section-head" style="margin-top:4px"><h3>MY CALENDAR</h3><span class="muted">Events & important dates</span></div>
+ <div class="card calendar-card"><div class="cal-head"><button class="cal-arrow" id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle">Month Year</strong><button class="cal-arrow" id="nextMonth" aria-label="Next month">›</button></div><div class="weekdays"><div class="sun">SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div><div class="days" id="calendarDays"></div><div class="legend"><span><i style="background:#df4852"></i>Holiday</span><span><i style="background:#2457d6"></i>Personal event</span><span><i style="background:#e4a12b"></i>Reminder</span></div></div>
+ <div class="section-head"><h3 id="selectedDateTitle">Selected date</h3><span class="muted">Day details</span></div><div class="card" id="dayDetails"><div class="empty">Select a date to view events.</div></div>
+ <div class="section-head"><h3>UPCOMING EVENTS</h3><span class="muted">Next 30 days</span></div><div class="card" id="upcomingEvents"><div class="empty">No upcoming events.</div></div>
+ <button class="btn full" id="addEventBtn">＋ ADD EVENT</button>
+ <p class="note" style="margin:10px 3px">Built-in dates are commonly observed Indian holidays. State-specific observances can vary; check your school calendar for MP-specific closures.</p>
+</section>
+
+<section class="page" id="page-performance">
+ <div class="section-head" style="margin-top:4px"><h3>YOUR PERFORMANCE</h3><span class="muted">Your saved study progress</span></div>
+ <div class="card performance-card performance-empty" id="performanceEmpty" style="display:none"><div class="empty">Your performance will appear here after you start completing routines. Complete a session to begin building your study history.</div></div>
+ <div class="section-head" id="weeklyPerfHeading"><h3>LAST 7 DAYS</h3><span class="muted">Daily completion</span></div>
+ <div class="card performance-card" id="weeklyPerformanceCard">
+  <div class="perf-head"><b>Last 7 days</b><span class="perf-chip" id="weekAverage">0% average</span></div>
+  <div class="week-bars" id="weekBars" aria-label="Last seven days study performance"></div>
+  <div class="perf-summary"><div><strong id="weekDone">0</strong><small>Completed</small></div><div><strong id="weekTotal">0</strong><small>Total sessions</small></div><div><strong id="bestDay">—</strong><small>Best day</small></div><div><strong id="weekDays">0/7</strong><small>Days studied</small></div></div>
+ </div>
+ <div class="section-head" id="monthlyPerfHeading"><h3>MONTHLY PERFORMANCE</h3><div class="month-switch"><button class="cal-arrow" id="perfPrev" aria-label="Previous performance month">‹</button><span id="perfMonthTitle">Month</span><button class="cal-arrow" id="perfNext" aria-label="Next performance month">›</button></div></div>
+ <div class="card performance-card" id="monthlyPerformanceCard"><div class="month-summary"><strong id="monthAverage">0%</strong><span>Monthly average completion</span><strong id="monthDone">0</strong><span>Sessions completed</span></div><div class="month-bars" id="monthBars" aria-label="Daily monthly study performance"></div><p class="note">Bars show completed study sessions as a percentage of your daily study plan. Older days appear when progress was saved.</p></div>
+ <div class="card performance-card" id="overallPerformanceCard"><div class="perf-head"><b>Overall progress</b><span class="perf-chip" id="overallAverage">0% average</span></div><p class="note" id="overallSummary" style="margin-top:10px">Your saved routine completion history will be summarized here.</p></div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="section-head" style="margin-top:4px"><h3>SETTINGS</h3><span class="muted">App preferences</span></div>
+ <div class="section-head"><h3>AUTOMATIC REMINDERS</h3></div><div class="card"><p class="note">Routine and event reminders are scheduled automatically by the Android app. Allow notifications when Android asks on first launch. Reminder controls are not needed.</p></div>
+ <div class="section-head"><h3>EDIT ROUTINE TIMINGS</h3><span class="muted">Defaults match your plan</span></div><div class="card"><p class="note">You can adjust a start or end time here. Changes apply to future status calculations and are saved on this device.</p><div id="routineEditor" class="routine-edit"></div><button class="btn full" id="saveRoutine">Save routine timings</button><button class="btn secondary full" id="restoreRoutine">Restore original timings</button></div>
+ <div class="section-head"><h3>DAILY PROGRESS</h3></div><div class="card"><p class="note">Reset today's record only. Completed and missed records from other dates remain saved.</p><button class="btn danger full" id="resetDay">Reset today's progress</button></div>
+ <div class="section-head"><h3>PERSONAL EVENTS</h3></div><div class="card"><p class="note">Delete all personal events. Built-in holiday dates will remain.</p><button class="btn danger full" id="clearEvents">Clear personal events</button></div>
+</section>
+</main>
+</div>
+
+<div class="bottomnav"><div class="navinner"><button class="navbtn active" data-page="home"><span>⌂</span>HOME</button><button class="navbtn" data-page="calendar"><span>▦</span>CALENDAR</button><button class="navbtn" data-page="performance"><span>▥</span>YOUR PERFORMANCE</button><button class="navbtn" data-page="settings"><span>⚙</span>SETTINGS</button></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="modalback" id="eventModal"><div class="modal"><div class="modalhead"><h3 id="eventModalTitle">Add event</h3><button class="close" id="closeModal">×</button></div>
+<form id="eventForm" class="formgrid">
+ <input type="hidden" id="eventId">
+ <div class="field"><label for="eventTitle">Event title *</label><input id="eventTitle" maxlength="80" required placeholder="e.g. Chemistry Pre-Board"></div>
+ <div class="field"><label for="eventDate">Event date *</label><input id="eventDate" type="date" required></div>
+ <div class="field"><label for="eventTime">Event time (optional)</label><input id="eventTime" type="time"></div>
+ <div class="field"><label for="eventDescription">Description (optional)</label><textarea id="eventDescription" maxlength="300" placeholder="Add details…"></textarea></div>
+ <button class="btn full" type="submit" id="saveEventBtn">Save event</button>
+</form></div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const DEFAULT_ROUTINE=[
+ {id:'wake',name:'Wake up',detail:'Start your day',start:'06:00',end:'06:10',icon:'☀️',study:false},
+ {id:'bio',name:'Biology',detail:'NCERT reading + diagrams',start:'06:30',end:'07:30',icon:'🧬',study:true},
+ {id:'physics',name:'Physics',detail:'Concepts + numericals',start:'07:30',end:'08:30',icon:'⚡',study:true},
+ {id:'school',name:'School',detail:'Classes + notes',start:'10:00',end:'17:00',icon:'🏫',study:false},
+ {id:'coaching',name:'Coaching',detail:'Class + practice',start:'17:00',end:'21:00',icon:'📚',study:false},
+ {id:'dinner',name:'Dinner + Rest',detail:'Dinner and recharge',start:'21:00',end:'21:30',icon:'🍽️',study:false},
+ {id:'chem',name:'Chemistry',detail:'Reactions + numericals',start:'21:30',end:'22:30',icon:'🧪',study:true},
+ {id:'english',name:'English',detail:'Writing + grammar',start:'22:30',end:'23:00',icon:'✍️',study:true},
+ {id:'hindi',name:'Hindi',detail:'Writing + grammar',start:'23:00',end:'23:30',icon:'📖',study:true},
+ {id:'sleep',name:'Sleep',detail:'Rest well',start:'23:30',end:'23:40',icon:'🌙',study:false}
+];
+const HOLIDAYS=[
+ ['01-01','New Year’s Day','Commonly observed'],['01-26','Republic Day','National holiday'],['03-08','International Women’s Day','Observance'],['05-01','Labour Day','Commonly observed'],['08-15','Independence Day','National holiday'],['10-02','Gandhi Jayanti','National holiday'],['11-14','Children’s Day','Observance'],['12-25','Christmas Day','Commonly observed']
+];
+const keyDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12,0,0)};
+const fmtDate=s=>parseDate(s).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const mins=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const timeFmt=s=>{let [h,m]=s.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
+const rangeFmt=(a,b)=>`${timeFmt(a)} – ${timeFmt(b)}`;
+let routine=loadJSON('tg_routine_v2',DEFAULT_ROUTINE);
+let records={},events=loadJSON('tg_events_v2',[]);
+events=events.map(e=>({...e,reminder:true}));
+let selectedDate=keyDate(new Date()),viewMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let performanceMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+function loadJSON(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return v??structuredClone(fallback)}catch(e){return structuredClone(fallback)}}
+function store(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2400)}
+function todayKey(){return keyDate(new Date())}
+function loadToday(){records=loadJSON('tg_day_'+todayKey(),{})}
+function saveToday(){store('tg_day_'+todayKey(),records);renderHome()}
+function statusFor(item,now=new Date()){
+ const n=now.getHours()*60+now.getMinutes(),start=mins(item.start),end=mins(item.end),id=item.id;
+ if(records[id]==='done')return 'COMPLETED';
+ if(records[id]==='missed')return 'MISSED';
+ if(n>=start-10&&n<=end+10)return 'AVAILABLE';
+ if(n>end+10){records[id]='missed';store('tg_day_'+todayKey(),records);return 'MISSED'}
+ return 'UPCOMING';
+}
+function completeTask(id,checked){
+ const item=routine.find(x=>x.id===id);if(!item)return;
+ const st=statusFor(item);
+ if(st==='MISSED'){toast('This task is locked as MISSED.');renderHome();return}
+ if(st!=='AVAILABLE'){toast('This task is not in its completion window yet.');renderHome();return}
+ if(checked)records[id]='done';else delete records[id];
+ saveToday();syncNativeCompletions();
+}
+function renderHome(){
+ const now=new Date(),studies=routine.filter(x=>x.study),done=studies.filter(x=>records[x.id]==='done').length,pct=Math.round(done/Math.max(1,studies.length)*100);
+ $('progressText').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('doneText').textContent=`${done} / ${studies.length}`;
+ $('schedule').innerHTML=routine.map(x=>{
+  const st=statusFor(x,now),done=st==='COMPLETED',missed=st==='MISSED',active=st==='AVAILABLE';
+  const canCheck=active&&!done&&!missed;
+  return `<div class="item ${done?'done':''} ${missed?'missed':''} ${active?'active':''}"><input type="checkbox" data-task="${x.id}" ${done?'checked':''} ${canCheck?'':'disabled'} aria-label="Complete ${x.name}"><div class="itemmain"><b>${x.icon} ${escapeHTML(x.name)}</b><small>${escapeHTML(x.detail)} · <span class="status ${done?'done':missed?'missed':active?'active':''}">${st==='AVAILABLE'?'IN PROGRESS':st}</span></small></div><div class="time">${rangeFmt(x.start,x.end)}</div></div>`;
+ }).join('');
+ document.querySelectorAll('[data-task]').forEach(el=>el.addEventListener('change',e=>completeTask(e.target.dataset.task,e.target.checked)));
+ const upcoming=routine.map(x=>({...x,st:statusFor(x,now)})).find(x=>x.st==='AVAILABLE'||x.st==='UPCOMING');
+ const current=routine.find(x=>statusFor(x,now)==='AVAILABLE');
+ const next=current||upcoming;
+ if(next){$('nextTitle').textContent=next.name;$('nextTime').textContent=rangeFmt(next.start,next.end);$('nextIcon').textContent=next.icon;$('nextStatus').textContent=current?'IN PROGRESS':'UPCOMING';$('nextStatus').className='status '+(current?'active':'')}
+ else{$('nextTitle').textContent='Today’s routine finished';$('nextTime').textContent='Take some rest. You did it.';$('nextIcon').textContent='✓';$('nextStatus').textContent='DONE';$('nextStatus').className='status done'}
+ $('nextLabel').textContent=current?'Happening now':'Coming up';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});$('today').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('dayPill').textContent=d.toLocaleDateString('en-IN',{weekday:'long'}).toUpperCase();renderHome();renderPerformance()}
+function nativeAvailable(){return !!(window.TGTimeNative&&typeof window.TGTimeNative.syncSchedule==='function')}
+function syncNativeSchedule(){
+ if(!nativeAvailable())return;
+ try{window.TGTimeNative.syncSchedule(JSON.stringify({enabled:true,vibration:true,routine:routine,events:events.map(e=>({...e,reminder:true}))}));}catch(e){}
+}
+function syncNativeCompletions(){
+ if(!nativeAvailable())return;
+ try{window.TGTimeNative.syncCompletions(todayKey(),JSON.stringify(records));}catch(e){}
+}
+window.TGTimeWeb={onNativePermissionResult:function(granted){if(granted){syncNativeSchedule();toast('Automatic reminders are ready.')}else toast('Android notification permission is needed for reminders.')}};
+function updatePerformanceBars(){renderPerformance()}
+function dayRecord(date){return loadJSON('tg_day_'+date,{})}
+function progressForDate(date){const r=dayRecord(date),total=routine.filter(x=>x.study).length,done=routine.filter(x=>x.study&&r[x.id]==='done').length;return {total,done,pct:total?Math.round(done/total*100):0}}
+function renderPerformance(){
+ const today=new Date(),week=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const key=keyDate(d),p=progressForDate(key);week.push({date:d,key,...p,label:d.toLocaleDateString('en-IN',{weekday:'short'})})}
+ const weekDone=week.reduce((a,x)=>a+x.done,0),weekAvg=Math.round(week.reduce((a,x)=>a+x.pct,0)/7),studied=week.filter(x=>x.done>0).length,best=week.reduce((a,x)=>x.pct>a.pct?x:a,{pct:-1,label:'—'});
+ $('weekAverage').textContent=weekAvg+'% average';$('weekDone').textContent=weekDone;$('weekTotal').textContent=week.reduce((a,x)=>a+x.total,0);$('bestDay').textContent=best.pct>0?best.label:'—';$('weekDays').textContent=studied+'/7';
+ $('weekBars').innerHTML=week.map(x=>`<div class="week-col ${x.key===todayKey()?'today':''}" title="${x.date.toLocaleDateString('en-IN')} · ${x.done}/${x.total} sessions"><div class="week-track"><div class="week-fill" style="height:${x.pct}%"></div></div><b>${x.pct}%</b><small>${x.label}</small></div>`).join('');
+ const y=performanceMonth.getFullYear(),m=performanceMonth.getMonth(),days=new Date(y,m+1,0).getDate();$('perfMonthTitle').textContent=performanceMonth.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ let sumPct=0,sumDone=0,observed=0,html='';for(let day=1;day<=days;day++){const d=new Date(y,m,day),key=keyDate(d),p=progressForDate(key),has=Object.prototype.hasOwnProperty.call(localStorage,'tg_day_'+key);if(has){sumPct+=p.pct;sumDone+=p.done;observed++;}html+=`<div class="month-day ${key===todayKey()?'today':''}" title="${key}: ${p.done}/${p.total} completed"><div class="month-day-track"><div class="month-day-fill" style="height:${p.pct}%"></div></div><em>${day}</em></div>`}
+ $('monthBars').innerHTML=html;$('monthAverage').textContent=(observed?Math.round(sumPct/observed):0)+'%';$('monthDone').textContent=sumDone;
+  const historyKeys=Object.keys(localStorage).filter(k=>/^tg_day_\d{4}-\d{2}-\d{2}$/.test(k));
+  const all=historyKeys.map(k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}});
+  const studyIds=routine.filter(x=>x.study).map(x=>x.id);
+  const totalDone=all.reduce((n,r)=>n+studyIds.filter(id=>r[id]==='done').length,0);
+  const totalMarks=all.reduce((n,r)=>n+studyIds.filter(id=>r[id]==='done'||r[id]==='missed').length,0);
+  const hasHistory=totalMarks>0,overall=totalMarks?Math.round(totalDone/totalMarks*100):0;
+  if($('performanceEmpty'))$('performanceEmpty').style.display=hasHistory?'none':'block';
+  ['weeklyPerfHeading','weeklyPerformanceCard','monthlyPerfHeading','monthlyPerformanceCard','overallPerformanceCard'].forEach(id=>{if($(id))$(id).style.display=hasHistory?'':'none'});
+  if($('overallAverage'))$('overallAverage').textContent=overall+'% average';
+  if($('overallSummary'))$('overallSummary').textContent=hasHistory?`${totalDone} completed sessions across ${historyKeys.length} saved days. Completion rate is completed sessions divided by completed and missed recorded sessions.`:'Your saved routine completion history will be summarized here.';
+}
+$('perfPrev').addEventListener('click',()=>{performanceMonth.setMonth(performanceMonth.getMonth()-1);renderPerformance()});
+$('perfNext').addEventListener('click',()=>{performanceMonth.setMonth(performanceMonth.getMonth()+1);renderPerformance()});
+function switchPage(p){
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));
+ document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+ if(p==='calendar')renderCalendar();if(p==='settings')renderRoutineEditor();if(p==='performance')renderPerformance();window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+$('calendarShortcut').addEventListener('click',()=>switchPage('calendar'));
+$('prevMonth').addEventListener('click',()=>{viewMonth.setMonth(viewMonth.getMonth()-1);renderCalendar()});
+$('nextMonth').addEventListener('click',()=>{viewMonth.setMonth(viewMonth.getMonth()+1);renderCalendar()});
+function holidaysFor(date){const md=date.slice(5);return HOLIDAYS.filter(h=>h[0]===md).map(h=>({title:h[1],description:h[2],type:'holiday'}))}
+function eventsFor(date){return events.filter(e=>e.date===date)}
+function renderCalendar(){
+ $('monthTitle').textContent=viewMonth.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ const year=viewMonth.getFullYear(),month=viewMonth.getMonth(),first=new Date(year,month,1).getDay(),count=new Date(year,month+1,0).getDate(),today=todayKey();
+ let out='';for(let i=0;i<first;i++)out+='<button class="day empty" tabindex="-1"></button>';
+ for(let day=1;day<=count;day++){
+  const date=keyDate(new Date(year,month,day)),hol=holidaysFor(date).length>0,ev=eventsFor(date),isSun=new Date(year,month,day).getDay()===0;
+  const dots=(hol?'<i class="dot holiday"></i>':'')+ev.map(e=>`<i class="dot ${e.reminder?'reminder':'event'}"></i>`).join('');
+  out+=`<button class="day ${date===today?'today':''} ${date===selectedDate?'selected':''} ${isSun?'sunday':''} ${hol?'holiday':''}" data-date="${date}">${day}<span class="dots">${dots}</span></button>`;
+ }
+ $('calendarDays').innerHTML=out;
+ document.querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>{selectedDate=b.dataset.date;renderCalendar()}));
+ renderDayDetails();renderUpcoming();
+}
+function renderDayDetails(){
+ $('selectedDateTitle').textContent=fmtDate(selectedDate);
+ const h=holidaysFor(selectedDate),ev=eventsFor(selectedDate);
+ let rows='';
+ h.forEach(x=>rows+=`<div class="eventrow"><div class="eventdate"><b>★</b><small>HOLIDAY</small></div><div class="eventbody"><b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.description)}</p></div></div>`);
+ ev.forEach(e=>rows+=`<div class="eventrow"><div class="eventdate"><b>${e.time?timeFmt(e.time):'•'}</b><small>EVENT</small></div><div class="eventbody"><b>${escapeHTML(e.title)}</b><p>${escapeHTML(e.description||'Personal event')}${e.reminder?' · Reminder ON':''}</p><div class="eventactions" style="margin-top:8px"><button class="btn secondary smallbtn" data-edit="${e.id}">Edit</button><button class="btn danger smallbtn" data-delete="${e.id}">Delete</button></div></div></div>`);
+ $('dayDetails').innerHTML=rows||'<div class="empty">No events on this date.</div>';
+ document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEventForm(b.dataset.edit)));
+ document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteEvent(b.dataset.delete)));
+}
+function renderUpcoming(){
+ const today=todayKey(),end=new Date();end.setDate(end.getDate()+30);const endKey=keyDate(end);
+ const list=events.filter(e=>e.date>=today&&e.date<=endKey).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
+ $('upcomingEvents').innerHTML=list.length?list.map(e=>`<div class="eventrow"><div class="eventdate"><b>${parseDate(e.date).getDate()}</b><small>${parseDate(e.date).toLocaleDateString('en-IN',{month:'short'}).toUpperCase()}</small></div><div class="eventbody"><b>${escapeHTML(e.title)}</b><p>${fmtDate(e.date)}${e.time?' · '+timeFmt(e.time):''}${e.reminder?' · Reminder ON':''}</p></div></div>`).join(''):'<div class="empty">No upcoming personal events in the next 30 days.</div>';
+}
+function openEventForm(id){
+ const e=events.find(x=>x.id===id);$('eventModalTitle').textContent=e?'Edit event':'Add event';$('eventId').value=e?.id||'';
+ $('eventTitle').value=e?.title||'';$('eventDate').value=e?.date||selectedDate;$('eventTime').value=e?.time||'';$('eventDescription').value=e?.description||'';
+ $('eventModal').classList.add('show');
+}
+function closeEventForm(){$('eventModal').classList.remove('show')}
+$('addEventBtn').addEventListener('click',()=>openEventForm());
+$('closeModal').addEventListener('click',closeEventForm);
+$('eventModal').addEventListener('click',e=>{if(e.target===$('eventModal'))closeEventForm()});
+$('eventForm').addEventListener('submit',e=>{
+ e.preventDefault();const id=$('eventId').value||('ev_'+Date.now()+'_'+Math.random().toString(36).slice(2,7));
+ const item={id,title:$('eventTitle').value.trim(),date:$('eventDate').value,time:$('eventTime').value,description:$('eventDescription').value.trim(),reminder:true};
+ if(!item.title||!item.date)return;
+ const i=events.findIndex(x=>x.id===id);if(i>=0)events[i]=item;else events.push(item);
+ store('tg_events_v2',events);syncNativeSchedule();selectedDate=item.date;viewMonth=new Date(parseDate(item.date).getFullYear(),parseDate(item.date).getMonth(),1);closeEventForm();renderCalendar();toast(i>=0?'Event updated':'Event saved');
+});
+function deleteEvent(id){if(!confirm('Delete this event?'))return;events=events.filter(e=>e.id!==id);store('tg_events_v2',events);syncNativeSchedule();renderCalendar();toast('Event deleted')}
+function renderRoutineEditor(){
+ $('routineEditor').innerHTML=routine.map(x=>`<div class="field"><label>${escapeHTML(x.name)} · Start</label><input type="time" data-start="${x.id}" value="${x.start}"></div><div class="field"><label>${escapeHTML(x.name)} · End</label><input type="time" data-end="${x.id}" value="${x.end}"></div>`).join('');
+}
+$('saveRoutine').addEventListener('click',()=>{
+ const copy=routine.map(x=>({...x}));
+ for(const x of copy){const s=document.querySelector(`[data-start="${x.id}"]`)?.value,e=document.querySelector(`[data-end="${x.id}"]`)?.value;if(!s||!e||mins(e)<=mins(s)){toast('Check timings: end time must be after start time.');return}x.start=s;x.end=e}
+ routine=copy;store('tg_routine_v2',routine);renderHome();syncNativeSchedule();renderPerformance();toast('Routine timings saved');
+});
+$('restoreRoutine').addEventListener('click',()=>{if(!confirm('Restore original timetable timings?'))return;routine=structuredClone(DEFAULT_ROUTINE);store('tg_routine_v2',routine);renderRoutineEditor();renderHome();syncNativeSchedule();renderPerformance();toast('Original timings restored')});
+$('resetDay').addEventListener('click',()=>{if(!confirm('Reset today’s completed and missed task statuses? This cannot be undone.'))return;Object.keys(records).forEach(id=>{if(records[id]==='done')delete records[id]});store('tg_day_'+todayKey(),records);renderHome();syncNativeCompletions();renderPerformance();toast('Completed tasks reset. Missed tasks remain locked.')});
+$('clearEvents').addEventListener('click',()=>{if(!confirm('Permanently delete all personal events?'))return;events=[];store('tg_events_v2',events);syncNativeSchedule();renderCalendar();toast('Personal events cleared')});
+function init(){
+ loadToday();updateClock();renderCalendar();renderRoutineEditor();renderPerformance();syncNativeSchedule();syncNativeCompletions();
+ setInterval(()=>{const k=todayKey();if(k!==init.lastDate){init.lastDate=k;loadToday();selectedDate=k;viewMonth=new Date();renderCalendar()}updateClock();renderPerformance()},15000);
+ setTimeout(()=>$('intro').classList.add('hide'),2600);
+}
+init.lastDate=todayKey();init();
+</script>
+</body>
+</html>

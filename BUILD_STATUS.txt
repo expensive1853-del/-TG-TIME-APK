@@ -1,0 +1,27 @@
+TG TIME — final UI source update
+
+Implemented in source:
+- Replaced the three-item bottom navigation with exactly four tabs: Home, Calendar, Your Performance, Settings.
+- Moved weekly and monthly performance views into their own page; added empty-history guidance and an overall study-session summary.
+- Weekly summary includes completed sessions, total planned sessions, best day and days studied.
+- Increased timetable time badge size, contrast, weight and prominence; highlighted active, completed and missed timing cards.
+- Added lightweight page/card/button transitions and reduced-motion support while preserving the book-opening intro concept.
+- Kept existing localStorage keys and the current HTML-to-Kotlin reminder bridge.
+- Embedded the exact same updated HTML in the standalone HTML delivery and Android WebView assets.
+- Kept notification controls out of the normal UI; Android permission prompting and native alarm scheduling remain in Kotlin.
+
+Validation performed:
+- JavaScript syntax check with Node.js: passed.
+- Android XML parsing: passed.
+- Static structure check: four bottom-nav buttons; separate performance page exists.
+- ZIP contents updated and re-opened for integrity verification.
+
+Not performed:
+- Android Gradle build/APK compilation: not performed (Gradle/Android SDK tooling unavailable).
+- Android emulator/device runtime and notification delivery tests: not performed.
+- Pixel-perfect rendered screenshot verification: not performed in this environment.
+
+Limitations:
+- Exact alarms depend on Android special access and OS policy; fallback alarms may be delayed.
+- Force-stop and OEM battery restrictions can suppress reminders.
+- localStorage from another browser/app is not automatically transferred into the Android WebView.
